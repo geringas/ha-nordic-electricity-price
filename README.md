@@ -12,9 +12,14 @@ No API key. No registration. No account.
 > What that means for trust: 18 tests run on every push, and 7 of them load the
 > integration into a real Home Assistant instance — config flow, entity setup,
 > sensor states — because `hassfest` validates the manifest without ever
-> importing the code. What has *not* happened yet is a human running it against
-> the live API in their own house over a full day. If you are the first, please
-> open an issue with anything that looks wrong.
+> importing the code. A further 13 opt-in tests hit the live APIs and confirm
+> all nine price zones resolve, that Norway's after-subsidy price never exceeds
+> spot, and that Sweden's reduced rate comes out exactly 12 öre below the full
+> one — the actual difference between the two energiskatt rates.
+>
+> What has *not* happened is someone running it in their own house across a full
+> day, including a midnight rollover. If you are the first, please open an issue
+> with anything that looks off.
 
 ## Why another electricity price integration
 
@@ -150,11 +155,18 @@ which change more often than anyone would like. If a number here disagrees with
 your invoice, that is a bug worth reporting, and the invoice is right.
 
 ```bash
-pip install pytest aiohttp && pytest tests/test_api.py   # price arithmetic, no Home Assistant needed
-pip install pytest-homeassistant-custom-component && pytest tests   # everything
+# price arithmetic — no Home Assistant needed, runs in a second
+pip install pytest pytest-asyncio aiohttp && pytest tests/test_api.py
+
+# everything, including inside a real Home Assistant instance
+pip install pytest-homeassistant-custom-component && pytest tests
+
+# against the live APIs; needs an env WITHOUT Home Assistant, whose
+# test plugin disables sockets outright
+pytest tests/test_live.py -m live
 ```
 
-The first command deliberately works without Home Assistant installed, so a
-tariff fix can be checked in seconds.
+The first deliberately works without Home Assistant installed, so a tariff
+correction can be checked in seconds.
 
 MIT licensed.
