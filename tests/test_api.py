@@ -11,7 +11,7 @@ from __future__ import annotations
 import importlib.util
 import sys
 import types
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -84,7 +84,7 @@ def test_slot_at_matches_across_a_different_offset():
         raw={},
         grid=[],
     )
-    same_instant_in_utc = datetime(2026, 8, 26, 8, 30, tzinfo=timezone.utc)
+    same_instant_in_utc = datetime(2026, 8, 26, 8, 30, tzinfo=UTC)
     assert data.slot_at(same_instant_in_utc).total == 50.0
 
 
