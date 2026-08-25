@@ -6,9 +6,15 @@ Home Assistant sensors for Norwegian and Swedish electricity prices — showing
 No API key. No registration. No account.
 
 > **Disclosure:** parts of this integration were written with AI assistance
-> (Claude). Every number it produces is checked against the published tariffs
-> and the upstream APIs, and the DST behaviour is covered by tests — but you
-> should know, and Home Assistant's posting rules require that it be said.
+> (Claude). Home Assistant's posting rules require that this be said, and you
+> should know regardless.
+>
+> What that means for trust: 18 tests run on every push, and 7 of them load the
+> integration into a real Home Assistant instance — config flow, entity setup,
+> sensor states — because `hassfest` validates the manifest without ever
+> importing the code. What has *not* happened yet is a human running it against
+> the live API in their own house over a full day. If you are the first, please
+> open an issue with anything that looks wrong.
 
 ## Why another electricity price integration
 
@@ -142,5 +148,13 @@ price requests.
 Issues and pull requests welcome — particularly corrections to grid tariffs,
 which change more often than anyone would like. If a number here disagrees with
 your invoice, that is a bug worth reporting, and the invoice is right.
+
+```bash
+pip install pytest aiohttp && pytest tests/test_api.py   # price arithmetic, no Home Assistant needed
+pip install pytest-homeassistant-custom-component && pytest tests   # everything
+```
+
+The first command deliberately works without Home Assistant installed, so a
+tariff fix can be checked in seconds.
 
 MIT licensed.

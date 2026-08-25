@@ -40,12 +40,28 @@ jobs:
           args: check --output-format=github
 
   tests:
-    name: pytest
+    name: pytest (logic)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - run: pip install pytest aiohttp
-      - run: pytest tests/ -q
+      # Deliberately without Home Assistant: these must stay runnable anywhere,
+      # so a contributor can check the price arithmetic in seconds.
+      - run: pytest tests/test_api.py -q -p no:cacheprovider
+
+  integration:
+    name: pytest (Home Assistant)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install pytest-homeassistant-custom-component
+      # Loads the integration into a real Home Assistant instance: config flow,
+      # entity setup, sensor states. hassfest never imports the code, so this
+      # is the only job that proves it actually runs.
+      - run: pytest tests/integration -q -p no:cacheprovider
