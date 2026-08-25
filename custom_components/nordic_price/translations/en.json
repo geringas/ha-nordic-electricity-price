@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nordic Electricity Price",
+        "description": "Which country is the meter in?",
+        "data": { "country": "Country" }
+      },
+      "zone": {
+        "title": "Price zone",
+        "description": "Pick the bidding zone your address belongs to.",
+        "data": { "zone": "Price zone" }
+      },
+      "grid": {
+        "title": "Grid company (optional)",
+        "description": "Adds the grid tariff (nettleie) and a combined total. Under Norgespris the spot price is fixed, so the grid tariff is what is left worth automating on. You can skip this.",
+        "data": { "grid_company": "Grid company" }
+      },
+      "tax": {
+        "title": "Reduced energy tax",
+        "description": "46 northern municipalities pay a reduced energiskatt. The reduction follows the municipality, not the price zone, so it cannot be derived from the zone above.",
+        "data": { "reduced_tax": "My municipality has the reduced rate" }
+      }
+    },
+    "abort": {
+      "already_configured": "That zone is already set up.",
+      "cannot_connect": "Could not reach the price API. Check the connection and try again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": { "name": "Current price" },
+      "current_spot": { "name": "Current spot price" },
+      "today_average": { "name": "Today average" },
+      "today_min": { "name": "Today lowest" },
+      "today_max": { "name": "Today highest" },
+      "grid_tariff": { "name": "Grid tariff now" },
+      "total_with_grid": { "name": "Total incl. grid tariff" }
+    }
+  }
+}

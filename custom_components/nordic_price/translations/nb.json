@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nordisk strømpris",
+        "description": "Hvilket land står måleren i?",
+        "data": { "country": "Land" }
+      },
+      "zone": {
+        "title": "Prisområde",
+        "description": "Velg prisområdet adressen din hører til.",
+        "data": { "zone": "Prisområde" }
+      },
+      "grid": {
+        "title": "Nettselskap (valgfritt)",
+        "description": "Gir deg nettleia og en samlet totalpris. Med Norgespris er spotprisen fast, og da er det nettleia som er igjen å styre etter. Du kan hoppe over dette.",
+        "data": { "grid_company": "Nettselskap" }
+      },
+      "tax": {
+        "title": "Nedsatt energiskatt",
+        "description": "46 nordlige kommuner har nedsatt energiskatt.",
+        "data": { "reduced_tax": "Kommunen min har nedsatt sats" }
+      }
+    },
+    "abort": {
+      "already_configured": "Dette prisområdet er allerede satt opp.",
+      "cannot_connect": "Fikk ikke kontakt med API-et. Sjekk nettforbindelsen og prøv igjen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": { "name": "Pris nå" },
+      "current_spot": { "name": "Spotpris nå" },
+      "today_average": { "name": "Snitt i dag" },
+      "today_min": { "name": "Billigst i dag" },
+      "today_max": { "name": "Dyrest i dag" },
+      "grid_tariff": { "name": "Nettleie nå" },
+      "total_with_grid": { "name": "Total inkl. nettleie" }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "nordic_price",
+  "name": "Nordic Electricity Price",
+  "codeowners": ["@geringas"],
+  "config_flow": true,
+  "documentation": "https://github.com/geringas/ha-nordic-electricity-price",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/geringas/ha-nordic-electricity-price/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

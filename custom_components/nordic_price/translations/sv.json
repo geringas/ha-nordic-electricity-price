@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nordiskt elpris",
+        "description": "I vilket land sitter mätaren?",
+        "data": { "country": "Land" }
+      },
+      "zone": {
+        "title": "Elområde",
+        "description": "Välj det elområde din adress tillhör.",
+        "data": { "zone": "Elområde" }
+      },
+      "grid": {
+        "title": "Nätbolag (valfritt)",
+        "description": "Ger dig nätavgiften och ett samlat totalpris.",
+        "data": { "grid_company": "Nätbolag" }
+      },
+      "tax": {
+        "title": "Nedsatt energiskatt",
+        "description": "46 norrländska kommuner har nedsatt energiskatt. Nedsättningen följer kommunen, inte elområdet, så den går inte att härleda ur elområdet du valde nyss.",
+        "data": { "reduced_tax": "Min kommun har nedsatt skattesats" }
+      }
+    },
+    "abort": {
+      "already_configured": "Det elområdet är redan konfigurerat.",
+      "cannot_connect": "Kunde inte nå API:et. Kontrollera anslutningen och försök igen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": { "name": "Pris nu" },
+      "current_spot": { "name": "Spotpris nu" },
+      "today_average": { "name": "Snitt i dag" },
+      "today_min": { "name": "Lägst i dag" },
+      "today_max": { "name": "Högst i dag" },
+      "grid_tariff": { "name": "Nätavgift nu" },
+      "total_with_grid": { "name": "Total inkl. nätavgift" }
+    }
+  }
+}
